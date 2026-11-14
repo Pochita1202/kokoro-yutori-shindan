@@ -17,10 +17,10 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e8793a">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&family=Noto+Serif+JP:wght@700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&family=Noto+Serif+JP:wght@700&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
 html,body{margin:0;padding:0}
-body{background:linear-gradient(180deg,#fff1e4 0,#fffaf5 320px,#fff 100%);color:#4a3427;font-family:"M PLUS 1","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:linear-gradient(180deg,#ffeedd 0,#fff8f1 320px,#fff8f1 100%);color:#4a3427;font-family:"M PLUS 1","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
 .site-main{padding:20px 12px 8px}
 .site-foot{text-align:center;font-size:12px;color:#7f6656;padding:8px 16px 32px;line-height:1.8}
 </style>
@@ -344,10 +344,138 @@ body.en-immersive .freetextSec { display: none !important; }
 #energyApp .en-type small { margin-top: 2px; }
 #energyApp .en-type-label { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-soft);
   background: rgba(255, 255, 255, .8); border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px; }
+
+/* ===== エネルギー診断アプリ 新デザイン（2026-11-14 本番反映・さわさんOK） =====
+   energy-app.css の後ろに重ねる見た目のレイヤー。#energy-root に class="v2 is-grouped" data-v="ab" が付いている時に効く（build.py が付ける）。
+   元：../2026-11-13_energy-app-redesign/src/redesign.css（4案のうち「A案の色＋B案の形とフォント」）。class を外せば前のデザインに戻る。 */
+
+/* ---------- 共通（A〜D） ---------- */
+#energy-root.v2 {
+  --shadow: 110, 62, 30;
+  --track: #f6e9df; --mid: #f3b48a; --dot: #b49a88; --line-2: #eddccd;
+  --cta: linear-gradient(358deg, #f0894a, #d0581f); --cta-shadow: 0 8px 20px rgba(185, 86, 31, .28);
+  --card-shadow: 0 10px 30px rgba(var(--shadow), .10);
+  --more-bg: var(--marker); --more-ink: var(--navy);
+  padding: 20px 18px 26px; border: 0; border-radius: 26px; box-shadow: var(--card-shadow);
+}
+.v2 #energyApp .en-mv-img, .v2 #energyApp .en-result { margin: -20px -18px 0; }
+.v2 #energyApp .en-result { padding: 24px 18px 20px; }
+.v2 #energyApp .en-sec { position: relative; border: 0; padding: 0 0 0 17px; font-size: 16px; line-height: 1.55; color: var(--ink); letter-spacing: .02em; }
+.v2 #energyApp .en-sec::before { content: ""; position: absolute; left: 1px; top: .52em; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); }
+.v2 #energyApp .en-chip { border: 0; background: var(--aqua); color: var(--teal-deep); font-weight: 700; padding: 4px 12px; }
+.v2 #energyApp .en-chip.is-free { background: var(--teal-deep); color: #fff; }
+.v2 #energyApp .en-btn { background: var(--cta); box-shadow: var(--cta-shadow); }
+.v2 #energyApp button:focus-visible, .v2 #energyApp a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.v2 #energyApp .en-bubble { border-radius: 20px 20px 20px 6px; padding: 11px 15px; }
+.v2 #energyApp .en-bubble.is-r { border-radius: 20px 20px 6px 20px; }
+.v2 #energyApp .en-aha { border: 0; border-radius: 20px; background: var(--aqua); box-shadow: none; }
+.v2 #energyApp .en-explain ul { border-radius: 16px; }
+.v2 #energyApp .en-conc { border-radius: 20px; }
+.v2 #energyApp .en-tcard { border: 0; border-radius: 20px; box-shadow: 0 4px 14px rgba(var(--shadow), .07); }
+.v2 #energyApp .en-face { box-shadow: 0 3px 10px rgba(var(--shadow), .14); }
+.v2 #energyApp .en-lock { align-items: center; background: var(--paper-2); border: 0; border-radius: 16px; padding: 10px 14px 10px 12px; }
+.v2 #energyApp .en-lock svg { flex: none; box-sizing: content-box; margin: 0; padding: 6px; border-radius: 50%; background: #fff; stroke: var(--teal-deep); }
+.v2 #energyApp .en-lock svg circle { fill: var(--teal); }
+.v2 #energyApp .en-lock svg g { stroke: var(--teal); }
+.v2 #energyApp .en-gift, .v2 #energyApp .en-book { border: 0; border-radius: 20px; background: var(--aqua); }
+.v2 #energyApp .en-gift > b, .v2 #energyApp .en-book b { color: var(--teal-deep); }
+.v2 #energyApp .en-gift span, .v2 #energyApp .en-book span { color: var(--ink); }
+.v2 #energyApp .en-who b { font-family: var(--sans); color: var(--ink); }
+.v2 #energyApp .en-steps i { background: var(--track); }
+.v2 #energyApp .en-steps i.is-done { background: var(--mid); }
+.v2 #energyApp .en-steps i.is-now { background: var(--teal); }
+.v2 #energyApp .en-qcard { border-radius: 24px; box-shadow: 0 8px 26px rgba(var(--shadow), .09); }
+.v2 #energyApp .en-qno { align-self: flex-start; background: #fff; border-radius: 999px; padding: 1px 12px; font-size: 12px; line-height: 1.8; }
+.v2 #energyApp .en-q { gap: 8px; }
+.v2 #energyApp .en-choice { color: var(--ink); background: #fff; border-color: var(--line-2); border-radius: 16px; }
+.v2 #energyApp .en-choice:hover { border-color: var(--mid); }
+.v2 #energyApp .en-choice.is-selected { background: var(--sel-bg); border-color: var(--sel-line); }
+.v2 #energyApp .en-dot { border-color: var(--dot); }
+.v2 #energyApp .en-breath { border-color: var(--line); }
+.v2 #energyApp .en-result-lead { color: var(--ink); font-family: var(--sans); }
+.v2 #energyApp .en-art.is-img { border-radius: 20px; box-shadow: 0 8px 22px rgba(var(--shadow), .14); }
+.v2 #energyApp .en-result .en-bubble { border: 0; border-radius: 20px; box-shadow: 0 6px 18px rgba(var(--shadow), .08); }
+.v2 #energyApp .en-type-label { border: 0; background: rgba(255, 255, 255, .85); color: var(--ink-soft); }
+.v2 #energyApp .en-more span { background: var(--more-bg); color: var(--more-ink); font-family: var(--sans); font-size: 18px; box-shadow: 0 6px 16px rgba(var(--shadow), .16); }
+.v2 #energyApp .en-more span::after { border-top-color: var(--more-bg); }
+.v2 #energyApp .en-voice { border-radius: 22px; }
+.v2 #energyApp .en-voice-title { font-family: var(--sans); color: var(--ink); font-size: 17px; }
+.v2 #energyApp .en-vcard blockquote { border-radius: 20px 20px 20px 6px; box-shadow: 0 3px 10px rgba(var(--shadow), .07); }
+.v2 #energyApp .en-vcard:nth-child(odd) blockquote { border-radius: 20px 20px 6px 20px; }
+.v2 #energyApp .en-sticky { box-shadow: 0 -4px 16px rgba(var(--shadow), .12); }
+.v2 #energyApp .en-toast { background: var(--ink); }
+
+/* 一覧をひとつの白いカードにまとめる（B・D。アプリの設定一覧のような区切り線つき） */
+.v2.is-grouped #energyApp .en-lock { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 9px 14px 9px 12px; }
+.v2.is-grouped #energyApp .en-lock svg { background: var(--aqua); }
+.v2.is-grouped #energyApp .en-lock + .en-lock { margin-top: -9px; }
+.v2.is-grouped #energyApp .en-sec + .en-lock { border-radius: 18px 18px 0 0; }
+.v2.is-grouped #energyApp .en-lock:has(+ :not(.en-lock)) { border-radius: 0 0 18px 18px; }
+
+/* ---------- 色とフォント（オレンジ系＋角ゴシック） ---------- */
+#energy-root.v2[data-v="ab"] {
+  --ink: #43302a; --ink-soft: #846b5c; --line: #f3e3d4; --line-2: #efdccb;
+  --teal: #e8793a; --teal-deep: #b9561f; --aqua: #fff1e3; --paper-2: #fff8f1; --sel-bg: #fff6ea; --sel-line: #e8793a;
+  --navy: #43302a; --marker: #ffe08a;
+  --more-bg: #43302a; --more-ink: #fff;
+  --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --serif: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 500;
+}
+
+/* ---------- 形（切り替えバー風のチップ・短い下線の見出し・白地のタイプカード） ---------- */
+[data-v="ab"] #energyApp .en-sec { padding-left: 0; font-size: 17px; }
+[data-v="ab"] #energyApp .en-sec::before { display: none; }
+[data-v="ab"] #energyApp .en-sec::after { content: ""; display: block; width: 26px; height: 3px; border-radius: 3px; margin-top: 3px; background: var(--teal); }
+[data-v="ab"] #energyApp .en-hero .en-chips { display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 0; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; } /* 4つを同じ幅に（いちばん長い「結果は4タイプ」基準。入りきらない幅では長い所だけ広がる） */
+[data-v="ab"] #energyApp .en-hero .en-chip { text-align: center; border-radius: 0; background: #fff; color: var(--ink); font-size: 11px; padding: 5px 2px; white-space: nowrap; letter-spacing: 0; }
+[data-v="ab"] #energyApp .en-hero .en-chip + .en-chip { border-left: 1.5px solid var(--ink); }
+[data-v="ab"] #energyApp .en-hero .en-chip.is-free { background: var(--ink); color: #fff; }
+[data-v="ab"] #energyApp .en-result .en-chip.is-free { background: var(--ink); border-radius: 8px; }
+[data-v="ab"] #energyApp .en-bubble.is-r { background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+[data-v="ab"] #energyApp .en-aha b, [data-v="ab"] #energyApp .en-big { color: var(--teal-deep); }
+[data-v="ab"] #energyApp .en-tcard { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+[data-v="ab"] #energyApp .en-face { box-shadow: 0 0 0 6px var(--type-bg); border-color: #fff; margin-top: 4px; }
+[data-v="ab"] #energyApp .en-tcard b { color: var(--ink); }
+[data-v="ab"] #energyApp .en-qno { background: var(--ink); color: #fff; }
+[data-v="ab"] #energyApp .en-count, [data-v="ab"] #energyApp .en-back { color: var(--ink); }
+[data-v="ab"] #energyApp .en-voice-title { color: var(--ink); }
+
+/* ===== 2026-11-14 結果画面の「押したくなる」改善（ぽち太さん指示・新デザインと一緒に入れる） =====
+   ① 下に固定のボタンに、もらえる解説BOOKの表紙を添える（最初の画面から「何がもらえるか」が見える）
+   ② 鍵つき3項目の下に、ぼかした本文をのぞかせる（続きが読めそうに見せる）
+   どちらも JS 側で要素・クラスを足している（build.py の patch。本番反映時は energy-app.js に同じ変更を入れる）。今のデザインでは出さない */
+#energyApp .en-btn-book { display: none; }
+.v2 #energyApp .en-sticky .en-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 12px 11px 10px; font-size: 16px; font-size: clamp(14.5px, 4.6cqw, 17px); letter-spacing: .02em; text-align: left; } /* 画面幅に合わせて文字を伸縮（320px幅でも2行に収まる） */
+.v2 #energyApp .en-sticky { container-type: inline-size; }
+.v2 #energyApp .en-sticky .en-btn-book { display: block; flex: none; width: 40px; height: 57px; object-fit: cover; margin: -16px 0 -5px; transform: rotate(-7deg);
+  border: 1.5px solid #fff; border-radius: 2px 4px 4px 2px; box-shadow: 0 5px 12px rgba(0, 0, 0, .3); }
+.v2 #energyApp .en-lock.is-teaser { align-items: flex-start; }
+.v2 #energyApp .en-lock.is-teaser span { flex: 1; min-width: 0; }
+#energyApp .en-tease { display: none; }
+.v2 #energyApp .en-tease { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; max-height: 3em; overflow: hidden; white-space: normal; color: var(--ink-soft); }
+.v2 #energyApp .en-tease i { font-style: normal; filter: blur(2.6px); opacity: .8; -webkit-user-select: none; user-select: none; }
+.v2.is-grouped #energyApp .en-lock.is-teaser { padding-top: 8px; padding-bottom: 8px; }
+
+/* ③ 診断中の画面：4タイプの丸が順番に光る（どれかな？と待てるように。待ち時間1.4秒は変えない） */
+#energyApp .en-load-faces { display: none; }
+.v2 #energyApp .en-loading .en-breath { display: none; }
+.v2 #energyApp .en-loading { padding: 54px 0 64px; gap: 26px; }
+.v2 #energyApp .en-load-faces { display: grid; grid-template-columns: repeat(2, auto); gap: 18px 22px; }
+.v2 #energyApp .en-load-faces .en-face { display: block; width: 84px; height: 84px; box-shadow: 0 0 0 6px var(--type-bg);
+  animation: enPick 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * .35s); transform: scale(.9); opacity: .5; }
+.v2 #energyApp .en-load-faces .en-face-img { display: block; }
+@keyframes enPick { 0%, 30%, 100% { transform: scale(.9); opacity: .5; } 12% { transform: scale(1.1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .v2 #energyApp .en-load-faces .en-face { animation: none; transform: none; opacity: 1; } }
+/* 続きの冒頭を入れた分、周りの余白を詰めてページの長さを今以下に保つ */
+.v2.is-grouped #energyApp .en-lock.is-teaser { padding-top: 6px; padding-bottom: 6px; }
+.v2 #energyApp .en-voice { padding: 14px 14px 12px; gap: 10px; }
+.v2 #energyApp .en-book { padding-top: 11px; padding-bottom: 11px; }
+.v2 #energyApp .en-result { padding-bottom: 14px; }
 </style>
 </head>
 <body>
-<main class="site-main"><div id="energy-root"></div></main>
+<main class="site-main"><div id="energy-root" class="v2 is-grouped" data-v="ab"></div></main>
 <footer class="site-foot">あまのさわ｜「ラク生き」創始者<br><a href="../privacy.html" style="color:#7f6656">プライバシーポリシー</a></footer>
 <script>
 /* ===== エネルギー消耗タイプ診断 アプリ版（モックアップ 2026-10-01） =====
@@ -475,7 +603,14 @@ body.en-immersive .freetextSec { display: none !important; }
     registerNote: 'お名前とメールアドレスだけ。1分で終わります。',
     mockNotice: 'モックアップのため、登録ページはまだつながっていません',
     placeholderText: 'イラスト差し替え予定',
-    fontsHref: 'https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&family=Noto+Serif+JP:wght@700&family=Yusei+Magic&display=swap',
+    fontsHref: 'https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&family=Noto+Serif+JP:wght@700&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap',
+    // ▼ 結果画面の鍵つき3項目の下に出す、解説BOOKの「続き」。[読める部分, ぼかす部分]。出どころ＝解説本4冊の該当章を短く言い換え（2026-11-14 さわさんOK）
+    teasers: {
+      'hss-hsp': [['休むのに有効なのは…', '“何もしないこと”より、“刺激から少し離れること”。止まって見えても、頭はずっと情報を拾ってるから。'], ['ラクになるコツは…', '先に“小さい逃げ道”を作っておくこと。予定のあとに何も入れない日を作ったり、「途中で帰ってもいい」と決めておいたり。'], ['だから必要なのは…', '気にしないように頑張ることじゃなくて、回復する時間込みで予定を入れること。']],
+      'hss': [['頭の渋滞が減るのは…', '“気になる”と“今やる”を分けた時。今すぐやらなくていいものは、一度メモに書いて頭の外へ。'], ['急にソワソワするのは…', '頭が“新鮮さ”を求めてるサイン。少し新しい風が入ると、元気になるタイプだから。'], ['だから必要なのは…', 'もっと気合を入れることじゃなくて、“戻ってこられる頑張り方”を知ること。']],
+      'hsp': [['その日は、怠けてるんじゃなくて…', '見えないところでずっと受け取り続けてた分の、“回復のための日”なのかもしれない。'], ['目指すのは“100点の返信”より…', '“今の自分が無理なく返せる形”。短くてもいい。「また返すね」だけの日があってもいい。'], ['本当は別だったのが…', '“気づけること”と“全部背負うこと”。気づいても、動かない日があっていい。']],
+      'ganbari': [['抜けにくい理由は、弱さじゃなくて…', '今まで必死に頑張ってきた証拠。「疲れてると自覚するまでに時間がかかるタイプ」だから。'], ['少し怖いのが…', '「頑張ってる自覚がないまま」頑張る基準だけが上がっていくこと。頑張りが足りないわけじゃなくて…'], ['増やした方がうまく回るのは…', '頑張りより“余白”。少し余裕がある日の方が、するすると物事が進むから。']],
+    },
     imgBase: 'img/',
     storageKey: 'energy3219mock',
     // ▼ Meta（Facebook/Instagram広告）ピクセル。ゆとり診断と同じデータセットを使う（広告の最適化イベント＝Lead を共通にするため）。本番（shindan.lpsub.site）でだけ動く
@@ -684,7 +819,9 @@ body.en-immersive .freetextSec { display: none !important; }
 
     function showResult(type, withLoading) {
       if (withLoading) {
-        app.innerHTML = '<div class="en-screen en-loading"><div class="en-breath">' + ART.sun + '</div><p>' + esc(CONFIG.loadingText) + '</p></div>';
+        app.innerHTML = '<div class="en-screen en-loading"><div class="en-breath">' + ART.sun + '</div><div class="en-load-faces">' + // 2026-11-14 診断中は4タイプの丸（新デザイン時。太陽はCSSで隠す）
+          CONFIG.types.map(function (t, i) { var blur = [].concat(CONFIG.intro.blurIndex).indexOf(i) >= 0;
+            return '<span class="en-face' + (blur ? ' is-blur' : '') + '" style="--type-bg:' + esc(t.bg) + ';--i:' + i + '"><span class="en-face-img" style="background-image:url(' + esc(CONFIG.imgBase + t.face) + ')"></span>' + (blur ? '<span class="en-ph-q" aria-hidden="true">?</span>' : '') + '</span>'; }).join('') + '</div><p>' + esc(CONFIG.loadingText) + '</p></div>';
         scrollToApp();
         setTimeout(function () { showResult(type, false); }, 1400);
         return;
@@ -702,7 +839,8 @@ body.en-immersive .freetextSec { display: none !important; }
         '<div class="en-bubble">' + esc(type.hook) + '</div></section>' +
         '<div class="en-more"><span>' + esc(CONFIG.moreText) + '</span></div>' +
         '<section class="en-locked"><p class="en-sec">' + nl(CONFIG.lockedTitle) + (CONFIG.lockedTitleTag ? '<br><span class="en-nb">' + esc(CONFIG.lockedTitleTag) + '</span>' : '') + '</p>' +
-        (type.locked ? type.locked.concat(CONFIG.lockedItems.slice(2)) : CONFIG.lockedItems).map(function (t) { return '<div class="en-lock">' + lock + '<span>' + esc(t) + '</span></div>'; }).join('') +
+        (type.locked ? type.locked.concat(CONFIG.lockedItems.slice(2)) : CONFIG.lockedItems).map(function (t, i) { var z = (CONFIG.teasers || {})[type.key]; z = z && z[i]; // 2026-11-14 解説BOOKの続きをチラ見せ（z[0]＝読める／z[1]＝ぼかす）
+          return '<div class="en-lock is-teaser">' + lock + '<span>' + esc(t) + (z ? '<small class="en-tease">' + esc(z[0]) + '<i aria-hidden="true">' + esc(z[1]) + '</i></small>' : '') + '</span></div>'; }).join('') +
         '<div class="en-book">' + book3d(type, 92) + '<div><b>' + esc(CONFIG.bookLead) + '</b><span>' + esc(CONFIG.bookNote) + '</span></div></div>' +
         '</section>' + studentVoices() +
         '<div class="en-cta is-static"><a class="en-btn" href="' + esc(href) + '">' + cta + '</a><small>' + esc(CONFIG.registerNote) + '</small></div>' +
@@ -711,7 +849,7 @@ body.en-immersive .freetextSec { display: none !important; }
       var reg = app.querySelector('.en-cta.is-static .en-btn');
       var bar = document.createElement('div');
       bar.className = 'en-sticky';
-      bar.innerHTML = '<a class="en-btn" href="' + esc(href) + '">' + cta + '</a>';
+      bar.innerHTML = '<a class="en-btn" href="' + esc(href) + '"><img class="en-btn-book" src="' + esc(CONFIG.imgBase + type.book) + '" alt=""><span>' + cta + '</span></a>'; // 2026-11-14 解説BOOKの表紙つき
       app.appendChild(bar);
       var typeLabel = plain(type.name);
       if (!resultTracked) { resultTracked = true; px('DiagnosisComplete', { content_name: typeLabel }, true); }
