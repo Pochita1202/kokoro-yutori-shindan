@@ -852,9 +852,18 @@ body.en-immersive .freetextSec { display: none !important; }
       bar.innerHTML = '<a class="en-btn" href="' + esc(href) + '"><img class="en-btn-book" src="' + esc(CONFIG.imgBase + type.book) + '" alt=""><span>' + cta + '</span></a>'; // 2026-11-14 解説BOOKの表紙つき
       app.appendChild(bar);
       var typeLabel = plain(type.name);
-      if (!resultTracked) { resultTracked = true; px('DiagnosisComplete', { content_name: typeLabel }, true); }
-      reg.addEventListener('click', function () { px('Lead', { content_name: typeLabel, content_category: 'energy-inline' }); });
-      bar.querySelector('a').addEventListener('click', function () { px('Lead', { content_name: typeLabel, content_category: 'energy-sticky' }); });
+      // 2026-11-19 タイプ別の「結果→ボタン」を見るための計測。イベントマネージャの一覧にタイプ別の件数がそのまま出るよう、イベント名にタイプを入れる
+      //   EnergyResult_<タイプ>＝結果表示（ページ表示ごとに1回）／EnergyButton_<タイプ>＝登録ボタン（結果表示ごとに1回・2か所のどちらを押しても1回）
+      //   従来の DiagnosisComplete・Lead（広告の最適化に使用）はそのまま。src＝流入元（?src=、無ければ none）
+      var evName = { 'hss-hsp': 'Harinezumi', 'hss': 'Kawauso', 'hsp': 'Araiguma', 'ganbari': 'Beaver' }[type.key] || 'Other';
+      var evSrc = readTrack().src || 'none', buttonTracked = resultTracked; // 「もう一度診断する」の2回目以降は結果を数えないので、ボタンも数えない（率をそろえる）
+      if (!resultTracked) { resultTracked = true; px('DiagnosisComplete', { content_name: typeLabel }, true); px('EnergyResult_' + evName, { content_name: typeLabel, src: evSrc }, true); }
+      function trackButton(where) {
+        px('Lead', { content_name: typeLabel, content_category: 'energy-' + where });
+        if (!buttonTracked) { buttonTracked = true; px('EnergyButton_' + evName, { content_name: typeLabel, src: evSrc, where: where }, true); }
+      }
+      reg.addEventListener('click', function () { trackButton('inline'); });
+      bar.querySelector('a').addEventListener('click', function () { trackButton('sticky'); });
       app.querySelector('.en-screen').classList.add('has-sticky');
       if (!type.registerUrl) {
         var toast = document.createElement('div');
