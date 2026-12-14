@@ -531,7 +531,7 @@ body.en-immersive .freetextSec { display: none !important; }
       { text: '理想の休日の過ごし方は？', choices: ['予定がある方が楽しいし、いくつか入れたい', '予定は1つくらいにして、あとはゆっくりしたい', '予定はなるべく入れず、静かに過ごしたい'] }
     ],
     // 配点・判定はリザスト #3219 と同じ（2026-10-02 管理画面で確認）。全問 回答1＝20／回答2＝15／回答3＝10 の合計（50〜100点）で、
-    // types[].min 以上のうち最も高いタイプ（85↑ハリネズミ／70↑アライグマ／60↑カワウソ／50↑ビーバー）
+    // types[].min 以上のうち最も高いタイプ（85↑アライグマ／70↑ハリネズミ（2026-12-14〜。それまでは逆）／60↑カワウソ／50↑ビーバー）
     scores: [
       [20, 15, 10],
       [20, 15, 10],
@@ -550,21 +550,24 @@ body.en-immersive .freetextSec { display: none !important; }
     //   リザスト各フォームの「アクセス解析 → 流入元別リンク」に「診断アプリ_ぽち太リスト」として集計（2026-10-07 発行）
     //   流入元を増やす時は、4フォームそれぞれで流入元別リンクを発行し track.<名前> に入れて ?src=<名前> で配る
     types: [
-      { key: 'hss-hsp', track: { pochita: '9052351dd960f508', threads: '58f3884add47a3b7', facebook: '48d30b9002b57029', note: '88f2b0a43683cb9b', notelink: 'a260dc204f1d2dc0', notebanner: '4f68f891016d05b4', youtube: '6d1665b04a47a7b6', instagram: '94946fa12c0b0397', fbpost: '4fc5ec7450a2799b' }, min: 85, label: 'HSS型HSP', name: '気にしぃ<wbr>ハリネズミタイプ', img: 'type-hss-hsp.jpg', face: 'face-hss-hsp.jpg', bg: '#fdeee6',
-        catch: '強い好奇心と繊細な感性をあわせ持つあなたへ',
-        hook: 'まだ朝なのに、\n気持ちだけ全力疾走しはじめる。\nなのに\nカラダが、追いつかない。',
-        short: 'ハリネズミタイプ', locked: ['「休んだはずなのに疲れてる」の正体', '「楽しみ！」なのに、近づくほど苦しくなる'],
-        book: 'book-hss-hsp.jpg', bookTitle: 'HSS型HSP解説本', registerUrl: 'https://www.reservestock.jp/inquiry/OTk4MmUyNzM0Z' },
+      // ▼ 2026-12-14 さわさん指摘で入れ替え：ハリネズミ＝HSP（70〜84点）／アライグマ＝HSS型HSP（85点以上）。
+      //   動物に付くもの（track・name・img・face・bg・short・book画像・registerUrl＝リザストのフォームとステメ）はそのまま、
+      //   中身に付くもの（key・min・label・catch・hook・locked・bookTitle。key で試し読み TRIAL と teasers を引く）を2つの間で入れ替えた。前の版は src/before-1214/
+      { key: 'hsp', track: { pochita: '9052351dd960f508', threads: '58f3884add47a3b7', facebook: '48d30b9002b57029', note: '88f2b0a43683cb9b', notelink: 'a260dc204f1d2dc0', notebanner: '4f68f891016d05b4', youtube: '6d1665b04a47a7b6', instagram: '94946fa12c0b0397', fbpost: '4fc5ec7450a2799b' }, min: 70, label: 'HSP', name: '気にしぃ<wbr>ハリネズミタイプ', img: 'type-hss-hsp.jpg', face: 'face-hss-hsp.jpg', bg: '#fdeee6',
+        catch: '周りの空気や人の気持ちを、\n深く感じ取ってしまうあなたへ',
+        hook: '家族の空気。\n相手の機嫌。\n職場の雰囲気。\nLINEの文章の裏の意図。\n\nそういうものを、\n無意識で受け取り続けてる。',
+        short: 'ハリネズミタイプ', locked: ['「何もしてないのに疲れる日」がある', '返信ひとつに、ものすごくエネルギーを使ってしまう'],
+        book: 'book-hss-hsp.jpg', bookTitle: 'HSP解説BOOK', registerUrl: 'https://www.reservestock.jp/inquiry/OTk4MmUyNzM0Z' },
       { key: 'hss', track: { pochita: 'b34f405e4f627e38', threads: '48b340afd84d2c98', facebook: 'b0fa061e9bac9dca', note: 'ee804e4f6086b2d1', notelink: 'bafe0e1f623e6ee0', notebanner: '6c0f47bdcb0469da', youtube: '0776e523d77ac2d4', instagram: '351128415fe22c1c', fbpost: 'a53a21dc399a5d6f' }, min: 60, label: 'HSS', name: '即GO<wbr>カワウソタイプ', img: 'type-hss.jpg', face: 'face-hss.jpg', bg: '#e8f5fc',
         catch: 'やりたい気持ちは強いのに、\nなぜか続かなくなるあなたへ',
         hook: '勢いが乗ると、\n一気に行動できたりもする。\n\nでも\nしばらくすると、\n急に止まる。',
         short: 'カワウソタイプ', locked: ['やりたいことが渋滞すると、急に全部止まる', '「毎日同じ」が続くと、急に息が詰まる'],
         book: 'book-hss.jpg', bookTitle: 'HSS解説本', registerUrl: 'https://www.reservestock.jp/inquiry/OWY3NjUxZWM4N' },
-      { key: 'hsp', track: { pochita: '9c77afad142d4c52', threads: '41cdb7c1b84b26dd', facebook: '60e6454af32f3b38', note: 'bf88f7f64c855ceb', notelink: '791322946b69243a', notebanner: '5fd0016675aef9bb', youtube: 'fb2df3117fb30fbb', instagram: 'aa4884e7bcc10139', fbpost: '306f0ecaa1f6aa54' }, min: 70, label: 'HSP', name: 'やりたい疲れた<wbr>アライグマタイプ', img: 'type-hsp.jpg', face: 'face-hsp.jpg', bg: '#e3f0df',
-        catch: '周りの空気や人の気持ちを、\n深く感じ取ってしまうあなたへ',
-        hook: '家族の空気。\n相手の機嫌。\n職場の雰囲気。\nLINEの文章の裏の意図。\n\nそういうものを、\n無意識で受け取り続けてる。',
-        short: 'アライグマタイプ', locked: ['「何もしてないのに疲れる日」がある', '返信ひとつに、ものすごくエネルギーを使ってしまう'],
-        book: 'book-hsp.jpg', bookTitle: 'HSP解説本', registerUrl: 'https://www.reservestock.jp/inquiry/OWRlOTk2NGZiN' },
+      { key: 'hss-hsp', track: { pochita: '9c77afad142d4c52', threads: '41cdb7c1b84b26dd', facebook: '60e6454af32f3b38', note: 'bf88f7f64c855ceb', notelink: '791322946b69243a', notebanner: '5fd0016675aef9bb', youtube: 'fb2df3117fb30fbb', instagram: 'aa4884e7bcc10139', fbpost: '306f0ecaa1f6aa54' }, min: 85, label: 'HSS型HSP', name: 'やりたい疲れた<wbr>アライグマタイプ', img: 'type-hsp.jpg', face: 'face-hsp.jpg', bg: '#e3f0df',
+        catch: '強い好奇心と繊細な感性をあわせ持つあなたへ',
+        hook: 'まだ朝なのに、\n気持ちだけ全力疾走しはじめる。\nなのに\nカラダが、追いつかない。',
+        short: 'アライグマタイプ', locked: ['「休んだはずなのに疲れてる」の正体', '「楽しみ！」なのに、近づくほど苦しくなる'],
+        book: 'book-hsp.jpg', bookTitle: 'HSS型HSP解説BOOK', registerUrl: 'https://www.reservestock.jp/inquiry/OWRlOTk2NGZiN' },
       { key: 'ganbari', track: { pochita: '3f7cd1052d8d9c9d', threads: '65af235ba94051eb', facebook: '18ae96d20be94e7c', note: '5124774dd27fe934', notelink: '3d551b0752aecb4d', notebanner: '7c4cf7281f2f8574', youtube: 'dc5bcb688e527a17', instagram: '130f4cb9bd422a2e', fbpost: '4e87bf62e59799c6' }, min: 50, label: '頑張り屋さん', name: '全部やっとく<wbr>ビーバータイプ', img: 'type-ganbari.jpg', face: 'face-ganbari.jpg', bg: '#fdefcb',
         catch: '休んでも、なんだか疲れが抜けないあなたへ',
         hook: '「ちゃんと休んでるはずなのに、\nなんかずっと疲れてる…」\n\nカラダは止まってるのに、\n気持ちが休まらない。',
@@ -890,7 +893,7 @@ body.en-immersive .freetextSec { display: none !important; }
       // 2026-11-19 タイプ別の「結果→ボタン」を見るための計測。イベントマネージャの一覧にタイプ別の件数がそのまま出るよう、イベント名にタイプを入れる
       //   EnergyResult_<タイプ>＝結果表示（ページ表示ごとに1回）／EnergyButton_<タイプ>＝登録ボタン（結果表示ごとに1回・2か所のどちらを押しても1回）
       //   従来の DiagnosisComplete・Lead（広告の最適化に使用）はそのまま。src＝流入元（?src=、無ければ none）
-      var evName = { 'hss-hsp': 'Harinezumi', 'hss': 'Kawauso', 'hsp': 'Araiguma', 'ganbari': 'Beaver' }[type.key] || 'Other';
+      var evName = { 'hsp': 'Harinezumi', 'hss': 'Kawauso', 'hss-hsp': 'Araiguma', 'ganbari': 'Beaver' }[type.key] || 'Other';
       var evSrc = readTrack().src || 'none', buttonTracked = resultTracked; // 「もう一度診断する」の2回目以降は結果を数えないので、ボタンも数えない（率をそろえる）
       if (!resultTracked) { resultTracked = true; px('DiagnosisComplete', { content_name: typeLabel }, true); px('EnergyResult_' + evName, { content_name: typeLabel, src: evSrc }, true); }
       function trackButton(where) {
