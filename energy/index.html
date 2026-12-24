@@ -502,6 +502,14 @@ body.en-immersive .freetextSec { display: none !important; }
 #energyApp .en-trial .note { background: var(--type-bg); border-radius: 18px; padding: 1em 1.1em; line-height: 1.85; }
 #energyApp .en-trial .note strong { color: var(--tr-ink); }
 #energyApp .en-trial-end { margin: 2px 0 0; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.6; color: var(--tr-ink); }
+
+/* ===== 1章のあとの、続きへのひとこと（type.bridge）2026-12-24 ===== */
+#energyApp .en-bridge{background:#fff;border-radius:22px;padding:22px 18px 24px;box-shadow:0 10px 30px rgba(110,62,30,.10);text-align:center;color:#43302a}
+#energyApp .en-bridge p{margin:0 0 16px;font-size:15px;line-height:1.85;white-space:pre-line}
+#energyApp .en-bridge p:last-child{margin-bottom:0}
+#energyApp .en-bridge .br-v{display:inline-block;background:#fff1e3;border-radius:18px;padding:12px 20px;font-weight:700}
+#energyApp .en-bridge .br-m{font-size:16.5px;font-weight:700}
+#energyApp .en-bridge .br-m span{background:linear-gradient(transparent 58%,#ffe08a 58%)}
 </style>
 </head>
 <body>
@@ -555,8 +563,9 @@ body.en-immersive .freetextSec { display: none !important; }
       //   中身に付くもの（key・min・label・catch・hook・locked・bookTitle。key で試し読み TRIAL と teasers を引く）を2つの間で入れ替えた。前の版は src/before-1214/
       { key: 'hsp', track: { pochita: '9052351dd960f508', threads: '58f3884add47a3b7', facebook: '48d30b9002b57029', note: '88f2b0a43683cb9b', notelink: 'a260dc204f1d2dc0', notebanner: '4f68f891016d05b4', youtube: '6d1665b04a47a7b6', instagram: '94946fa12c0b0397', fbpost: '4fc5ec7450a2799b' }, min: 70, label: 'HSP', name: '気にしぃ<wbr>ハリネズミタイプ', img: 'type-hss-hsp.jpg', face: 'face-hss-hsp.jpg', bg: '#fdeee6',
         catch: '周りの空気や人の気持ちを、\n深く感じ取ってしまうあなたへ',
-        hook: '家族の空気。\n相手の機嫌。\n職場の雰囲気。\nLINEの文章の裏の意図。\n\nそういうものを、\n無意識で受け取り続けてる。',
-        short: 'ハリネズミタイプ', locked: ['「何もしてないのに疲れる日」がある', '返信ひとつに、ものすごくエネルギーを使ってしまう'],
+        hook: '周りにイライラしている人がいるだけで\n自分もハラハラし出す。\n\n「あれ？なんかしたかな？」って\n\n緊張して、呼吸が浅くなって\nつらくなっていく。',
+        short: 'ハリネズミタイプ', locked: ['予定が何もない日のほうが、ちゃんと動ける時がある', '返信ひとつに、ものすごくエネルギーを使ってしまう'],
+        bridge: { voice: '「じゃあ、\nどうしたらいいんだろう…？」', text: '「気にしないようにしよう」\n「もっとタフにならなきゃ！」\n\nそれができたら、\nとっくにやってるよね（笑）', mark: '気づく力はそのままで、\n自分の性質をどう活かすか。', tail: 'それがわかると、\nやりたいことにも\nちゃんと力が残るんです◎\n\nつづきは、解説BOOKで＾＾' },
         book: 'book-hss-hsp.jpg', bookTitle: 'HSP解説BOOK', registerUrl: 'https://www.reservestock.jp/inquiry/OTk4MmUyNzM0Z' },
       { key: 'hss', track: { pochita: 'b34f405e4f627e38', threads: '48b340afd84d2c98', facebook: 'b0fa061e9bac9dca', note: 'ee804e4f6086b2d1', notelink: 'bafe0e1f623e6ee0', notebanner: '6c0f47bdcb0469da', youtube: '0776e523d77ac2d4', instagram: '351128415fe22c1c', fbpost: 'a53a21dc399a5d6f' }, min: 60, label: 'HSS', name: '即GO<wbr>カワウソタイプ', img: 'type-hss.jpg', face: 'face-hss.jpg', bg: '#e8f5fc',
         catch: 'やりたい気持ちは強いのに、\nなぜか続かなくなるあなたへ',
@@ -645,7 +654,7 @@ body.en-immersive .freetextSec { display: none !important; }
     teasers: {
       'hss-hsp': [['休むのに有効なのは…', '“何もしないこと”より、“刺激から少し離れること”。止まって見えても、頭はずっと情報を拾ってるから。'], ['ラクになるコツは…', '先に“小さい逃げ道”を作っておくこと。予定のあとに何も入れない日を作ったり、「途中で帰ってもいい」と決めておいたり。'], ['だから必要なのは…', '気にしないように頑張ることじゃなくて、回復する時間込みで予定を入れること。']],
       'hss': [['頭の渋滞が減るのは…', '“気になる”と“今やる”を分けた時。今すぐやらなくていいものは、一度メモに書いて頭の外へ。'], ['急にソワソワするのは…', '頭が“新鮮さ”を求めてるサイン。少し新しい風が入ると、元気になるタイプだから。'], ['だから必要なのは…', 'もっと気合を入れることじゃなくて、“戻ってこられる頑張り方”を知ること。']],
-      'hsp': [['その日は、怠けてるんじゃなくて…', '見えないところでずっと受け取り続けてた分の、“回復のための日”なのかもしれない。'], ['目指すのは“100点の返信”より…', '“今の自分が無理なく返せる形”。短くてもいい。「また返すね」だけの日があってもいい。'], ['本当は別だったのが…', '“気づけること”と“全部背負うこと”。気づいても、動かない日があっていい。']],
+      'hsp': [['“やらなきゃ”が増えるほど、止まっちゃうのは…', '頭の中が、ずっと気を張ってるから。もっと頑張ることより、余白を作るほうが自然に動けたりする。'], ['目指すのは“100点の返信”より…', '“今の自分が無理なく返せる形”。短くてもいい。「また返すね」だけの日があってもいい。'], ['「もっと気にしない人になれたら」って思ってたけど…', '繊細さは、なくすものじゃなかった。消すより、活かしてどう心地よく生きるか。']],
       'ganbari': [['抜けにくい理由は、弱さじゃなくて…', '今まで必死に頑張ってきた証拠。「疲れてると自覚するまでに時間がかかるタイプ」だから。'], ['少し怖いのが…', '「頑張ってる自覚がないまま」頑張る基準だけが上がっていくこと。頑張りが足りないわけじゃなくて…'], ['増やした方がうまく回るのは…', '頑張りより“余白”。少し余裕がある日の方が、するすると物事が進むから。']],
     },
     imgBase: 'img/',
@@ -875,6 +884,8 @@ body.en-immersive .freetextSec { display: none !important; }
           : '<p class="en-type">' + type.name + '<small>' + esc(type.label) + '</small></p>') + // name は <wbr> を含む固定文（CONFIG内）
         '<div class="en-bubble">' + esc(type.hook) + '</div></section>' +
         (TRIAL[type.key] ? '<section class="en-trial" lang="ja" style="--type-bg:' + esc(type.bg) + '"><p class="en-sec">' + esc(CONFIG.trialTitle) + '</p><p class="en-trial-lead">' + esc(CONFIG.trialLead) + '</p>' + TRIAL[type.key] + '</section>' : '') + // 解説BOOKと同じHTML（中身はさわさんの文そのまま）
+        // 2026-12-24 1章のあとの、続きへのひとこと（今はハリネズミだけ。さわさんOK 12/23 22:22）
+        (type.bridge ? '<section class="en-bridge"><p class="br-v">' + esc(type.bridge.voice) + '</p><p>' + esc(type.bridge.text) + '</p><p class="br-m"><span>' + esc(type.bridge.mark) + '</span></p><p>' + esc(type.bridge.tail) + '</p></section>' : '') +
         '<div class="en-more"><span>' + esc(CONFIG.moreText) + '</span></div>' +
         '<section class="en-locked"><p class="en-sec">' + nl(CONFIG.lockedTitle) + (CONFIG.lockedTitleTag ? '<br><span class="en-nb">' + esc(CONFIG.lockedTitleTag) + '</span>' : '') + '</p>' +
         (type.locked ? type.locked.concat(CONFIG.lockedItems.slice(2)) : CONFIG.lockedItems).map(function (t, i) { var z = (CONFIG.teasers || {})[type.key]; z = z && z[i]; // 2026-11-14 解説BOOKの続きをチラ見せ（z[0]＝読める／z[1]＝ぼかす）
